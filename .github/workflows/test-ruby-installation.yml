@@ -1,0 +1,16 @@
+name: Test the Ruby installation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ruby-installation-test:
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup Ruby
+      uses: ruby/setup-ruby@v1.349.0
+      with:
+        ruby-version: .ruby-version
